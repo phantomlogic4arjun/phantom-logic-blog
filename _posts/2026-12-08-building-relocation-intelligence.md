@@ -19,7 +19,7 @@ The main goal isn't just to build a relocation tool. I want to learn how multipl
 
 The backend is Python with FastAPI, PostgreSQL and SQLAlchemy. The frontend is React, TypeScript and Vite.
 
-I'm using Ollama as the default so I can run models locally. I've also kept OpenRouter as an optional provider, mainly so I can try different models and see how they behave.
+Ollama is my default model provider. It allows me to run models locally. I've kept OpenRouter as an optional provider for now. Maybe in the future I will try more capable models and see how they perform.
 
 One thing I really want to stick to is a local-first approach. I love public data - I'd rather download those free datasets, process them, store them in PostgreSQL and have the application work with that local data. 
 
