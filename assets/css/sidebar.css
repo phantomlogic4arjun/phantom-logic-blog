@@ -114,22 +114,25 @@
 /* Phantom Logic logo */
 
 .page-logo {
-  position: fixed;
-  top: 25px;
-  right: 35px;
-  z-index: 1000;
+  position: fixed !important;
+  top: 25px !important;
+  right: 35px !important;
+  left: auto !important;
+  z-index: 9999;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .page-logo img {
+  display: block;
   width: 150px;
   height: auto;
-  display: block;
 }
 
 @media screen and (max-width: 800px) {
   .page-logo {
-    top: 15px;
-    right: 18px;
+    top: 15px !important;
+    right: 18px !important;
   }
 
   .page-logo img {
