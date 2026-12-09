@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Building Relocation Intelligence: Learning Multi-Agent Systems by Building One"
+title: "Relocation Intelligence: Building a Simple Multi-Agent System"
 nav_title: "Relocation Intelligence"
 date: 2026-12-08
 repo_url: "https://github.com/phantomlogic4arjun/RelocationIntelligence"
