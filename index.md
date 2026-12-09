@@ -2,6 +2,7 @@
 layout: post
 title: "Getting Started with Agentic Systems"
 date: 2026-11-23
+repo_url: "https://github.com/phantomlogic4arjun/phantomlogic"
 categories:
   - Engineering
   - Agentic Systems
