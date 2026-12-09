@@ -7,11 +7,13 @@ repo_url: "https://github.com/phantomlogic4arjun/RelocationIntelligence"
 categories: [AI, Multi-Agent Systems]
 ---
 
-I've been spending quite a bit of time on a new project called **Relocation Intelligence**. The basic idea is to build something that can research places using public data and help understand things like demographics, employment, climate and public safety.
+Imagine someone planning to relocate within the United States. They might want to understand the job market, housing, safety, climate and other factors before deciding where to move.
 
-But to be honest, the relocation part is only half the story. What I'm really interested in is figuring out how multi-agent systems work, and what it takes to get a bunch of agents to actually work together.
+This is a simple application that aims to help with this.  It brings together data on different locations to build a broader picture of how they compare across these factors.
 
-There are already freely available models that can answer relocation questions much better than what I am trying to build. I'm well aware of that! I just want to understand what happens behind the scenes when you split a problem across multiple agents and ask them to collaborate.
+I try to bring together openly available data on demographics, employment, climate and public safety, sourced through free APIs and stored locally on my machine. Then I use specialized agents to research and explain what the data tells us about different places.
+
+The main goal isn't just to build a relocation tool. I want to learn how multiple agents can collaborate, share findings, question each other's conclusions and work under human guidance.
 
 ### My tech stack
 
