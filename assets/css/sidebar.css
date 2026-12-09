@@ -110,3 +110,23 @@
     padding: 30px 22px;
   }
 }
+
+/* Phantom Logic logo */
+
+.page-logo {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.page-logo img {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+@media screen and (max-width: 800px) {
+  .page-logo img {
+    width: 110px;
+  }
+}
