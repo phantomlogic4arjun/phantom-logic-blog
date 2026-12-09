@@ -35,13 +35,14 @@
       </nav>
     </aside>
 
+    <div class="page-logo">
+      <a href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/images/phantom-logic.png' | relative_url }}"
+             alt="Phantom Logic">
+      </a>
+    </div>
+
     <main class="main-content">
-      <div class="page-logo">
-        <a href="{{ '/' | relative_url }}">
-          <img src="{{ '/assets/images/phantom-logic.png' | relative_url }}"
-               alt="Phantom Logic">
-        </a>
-      </div>      
       {{ content }}
       {% include footer.html %}
     </main>
@@ -49,3 +50,4 @@
   </div>
 </body>
 </html>
+
