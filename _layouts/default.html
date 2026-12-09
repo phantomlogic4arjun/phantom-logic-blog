@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <div class="site-shell">
+
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="{{ '/' | relative_url }}">
+        Phantom Logic
+      </a>
+
+      <p class="sidebar-tagline">Humans Guide. Agents Execute.</p>
+
+      <nav class="post-navigation">
+        <a href="{{ '/' | relative_url }}"
+           class="sidebar-link{% if page.url == '/' %} active{% endif %}">
+          Home
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <span class="sidebar-heading">ARTICLES</span>
+
+        {% assign sorted_posts = site.posts | sort: "date" | reverse %}
+        {% for post in sorted_posts %}
+          <a href="{{ post.url | relative_url }}"
+             class="sidebar-link{% if page.url == post.url %} active{% endif %}">
+            {{ post.title | escape }}
+          </a>
+        {% endfor %}
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      {{ content }}
+    </main>
+
+  </div>
+</body>
+</html>
