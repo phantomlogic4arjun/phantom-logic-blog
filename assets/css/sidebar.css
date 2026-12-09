@@ -81,6 +81,7 @@
   margin-left: 250px;
   padding: 55px 65px;
   box-sizing: border-box;
+  background: #f7f7f5;
 }
 
 @media screen and (max-width: 800px) {
