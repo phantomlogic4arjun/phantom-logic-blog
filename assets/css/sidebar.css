@@ -114,9 +114,10 @@
 /* Phantom Logic logo */
 
 .page-logo {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 20px;
+  position: fixed;
+  top: 25px;
+  right: 35px;
+  z-index: 1000;
 }
 
 .page-logo img {
@@ -126,7 +127,12 @@
 }
 
 @media screen and (max-width: 800px) {
+  .page-logo {
+    top: 15px;
+    right: 18px;
+  }
+
   .page-logo img {
-    width: 110px;
+    width: 100px;
   }
 }
