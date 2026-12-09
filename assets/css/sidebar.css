@@ -1,4 +1,5 @@
 
+
 .site-shell {
   display: flex;
   min-height: 100vh;
@@ -123,6 +124,11 @@
     width: 100%;
     margin-left: 0;
     padding: 30px 22px;
+  }
+
+  .main-content > * {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }
 
