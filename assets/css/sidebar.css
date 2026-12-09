@@ -77,12 +77,20 @@
 }
 
 .main-content {
-  width: 100%;
-  max-width: 900px;
+  width: calc(100% - 250px);
+  max-width: none;
   margin-left: 250px;
-  padding: 55px 65px;
+  padding: 55px 0;
   box-sizing: border-box;
   background: #f7f7f5;
+}
+
+.main-content > * {
+  max-width: 770px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 40px;
+  padding-right: 40px;
 }
 
 @media screen and (max-width: 800px) {
