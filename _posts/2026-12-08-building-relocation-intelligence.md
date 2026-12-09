@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Building Relocation Intelligence: Learning Multi-Agent Systems by Building One"
+nav_title: "Relocation Intelligence"
 date: 2026-12-08
 categories: [AI, Multi-Agent Systems]
 ---
