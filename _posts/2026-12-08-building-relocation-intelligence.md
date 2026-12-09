@@ -44,9 +44,9 @@ If the data isn't available, the system should say so instead of making somethin
 
 ### So where do the agents come in?
 
-At the moment, there's an orchestrator that coordinates the work, with specialist agents looking after demographics, employment, climate and public safety. There's also a critic role that examines the reports.
+At the moment, there's an orchestrator that coordinates the work, with specialist agents looking after demographics, employment, climate and public safety. There's also a critic agent that examines other agents' reports.
 
-The idea is that the orchestrator assigns work, specialists investigate their own areas, and their findings are brought together for review.
+The idea is that the orchestrator assigns the work, specialists investigate their own areas, and their findings are brought together for review by the critic.
 
 I'm also trying to figure out where these agents actually make sense and where it doesn't. For example, I don't need an LLM to calculate an average or validate a geographic identifier. Those things should be handled by ordinary deterministic code. 
 
