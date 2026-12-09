@@ -1,9 +1,13 @@
-
 title: Phantom Logic
+
 url: "https://phantomlogic4arjun.github.io"
+
 baseurl: "/phantom-logic-blog"
 
 theme: minima
 
 plugins:
   - jekyll-feed
+
+header_pages:
+  - posts.md
