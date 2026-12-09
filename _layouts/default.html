@@ -29,7 +29,7 @@
         {% for post in sorted_posts %}
           <a href="{{ post.url | relative_url }}"
              class="sidebar-link{% if page.url == post.url %} active{% endif %}">
-            {{ post.title | escape }}
+            {{ post.nav_title | default: post.title | escape }}
           </a>
         {% endfor %}
       </nav>
