@@ -56,7 +56,7 @@ It's still pretty early. Some agents give incomplete responses, some return inva
 
 ### What's next?
 
-I want to spend more time on agent permissions, guardrails, evidence requirements, geographic constraints, output validation and handling failures. 
+I want to spend more time on agent permissions, guardrails, evidence backed findings, geographic constraints, output validation and handling failures. 
 
 I also want to get better at evaluating whether agents are actually doing what they're supposed to do.
 
