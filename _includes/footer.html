@@ -3,12 +3,16 @@
     <p>
       © {{ site.time | date: "%Y" }} {{ site.title }}
     </p>
-    <p>
-      <a href="https://github.com/phantomlogic4arjun/phantomlogic/tree/dev"
-         target="_blank"
-         rel="noopener noreferrer">
-        View source on GitHub
-      </a>
-    </p>
+
+    {% if page.repo_url %}
+      <p>
+        <a href="{{ page.repo_url | escape }}"
+           target="_blank"
+           rel="noopener noreferrer">
+          View source on GitHub
+        </a>
+      </p>
+    {% endif %}
   </div>
 </footer>
+
