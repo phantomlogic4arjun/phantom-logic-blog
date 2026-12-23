@@ -109,15 +109,13 @@ I'd eventually like to use this to compare different models, interaction modes a
 
 ### Bringing external research into the conversation
 
-This is what I want to work on next.
+There is a plan to integrate **Tavily** as an external search provider. Before a conversation begins, the application will retrieve relevant information and provide both participants with access to the same sources.
 
-I'm planning to integrate Tavily as an external search provider. Before a conversation begins, the application will retrieve relevant information and provide both participants with access to the same sources.
-
-I still want the actual reasoning to happen locally through Ollama. The external service will initially be responsible for finding information, not generating the participants' arguments.
+I still want the actual reasoning to happen through the models. The external service will initially be responsible for finding information, not generating the participants' arguments.
 
 Later, I'd like to experiment with something more interesting: allowing participants to identify gaps in the discussion and request additional research while the conversation is happening.
 
-I haven't implemented this yet, but I think it could make a meaningful difference to the quality of the interactions.
+This is not implemented yet, but I think it could make a meaningful difference to the quality of the interactions.
 
 ### What's next?
 
