@@ -71,6 +71,28 @@ For example, during a conversation about Kerala governance, one participant made
 
 I don't think simply telling a model to be more rigorous is enough. It needs access to relevant information if we expect it to make evidence-backed arguments.
 
+### Evaluating the conversations
+
+I also wanted to add a way to evaluate the conversations themselves.
+
+It's one thing to get two models talking, but how do I know if they're actually having a useful conversation? Are they building on each other's ideas, challenging arguments, introducing new perspectives, or just going around in circles?
+
+For this, I've used **Microsoft.Extensions.AI.Evaluation (11.0.1)** as the foundation and built a custom evaluation component specifically for Dialectic Arena.
+
+The idea is fairly simple. Once a conversation finishes, a separate AI model reviews the entire discussion and evaluates it against a set of criteria.
+
+I'm looking at things like reasoning depth, relevance, originality, how well participants engage with each other's arguments, whether they reconsider their positions, and whether the conversation actually progresses. I also want to look at repetition and how well factual claims are supported.
+
+Each criterion gets a score along with some feedback explaining the assessment. I've also added a structured JSON schema so the results come back in a predictable format that the application can work with.
+
+The evaluator is kept separate from the two participants. It doesn't take part in the conversation or influence what they say. It only reviews the discussion once it's over.
+
+For now, I'm using Qwen 3 8B through Ollama for evaluation. This is independent of the models selected for the Analyst and Challenger, so I can experiment with different model combinations without having to change the evaluator.
+
+Of course, I don't think an AI model scoring another AI model should be treated as an objective measure of reasoning ability. The evaluator can have its own biases and limitations. But I think it's a useful starting point for comparing conversations and understanding what works and what doesn't.
+
+I'd eventually like to use this to compare different models, interaction modes and even different ways of coordinating the participants.
+
 ### Bringing external research into the conversation
 
 This is what I want to work on next.
