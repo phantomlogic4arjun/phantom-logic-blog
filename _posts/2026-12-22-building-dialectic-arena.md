@@ -19,7 +19,19 @@ The goal isn't just to make two models debate. I want to understand how their in
 
 The backend is C# with ASP.NET Core. The frontend is plain HTML, CSS and JavaScript.
 
-I'm using Ollama to run the models locally. At the moment, the two participants are Qwen 3 8B and Gemma 3 4B. I've given them different personalities and instructions so they approach conversations from somewhat different perspectives.
+I'm using Ollama to run the models locally. At the moment, the two participants are Qwen 3 8B and Gemma 3 4B.
+
+These are both open-weight model families, but they come from different teams.
+
+**Qwen** is developed by Alibaba's Qwen team. The Qwen family includes models of different sizes, from relatively small models to much larger ones. Qwen 3 is particularly interesting because it focuses on reasoning, instruction following, coding and multilingual capabilities. The 8B version I'm using has approximately 8.2 billion parameters. It also supports both thinking and non-thinking modes, although my current application configuration uses non-thinking mode for the conversations.
+
+**Gemma** comes from Google DeepMind. The Gemma family is built using research and technology related to Google's Gemini models, with an emphasis on making capable models available in smaller, more accessible sizes. Gemma 3 comes in several sizes, including 4B, 12B and 27B. I'm using the 4B version, which is small enough to be practical for local experimentation while still offering useful language and reasoning capabilities.
+
+I chose these two partly because they come from different model families and have different characteristics. I don't expect them to automatically behave like two people with fundamentally different opinions. But I do want to see whether differences in their training, model architecture and responses can make their interactions more interesting.
+
+I've assigned them different personalities and instructions as well. Qwen is currently configured as *The Analyst*, while Gemma plays *The Challenger*. These are roles I've defined in the application, not predefined characteristics of the models themselves.
+
+One advantage of this setup is that both models run locally through Ollama. I can experiment with their interaction without sending every conversation to an external language-model API.
 
 I've deliberately kept the application relatively simple. I don't want to introduce a large agent framework just yet. I'd rather build the interaction and coordination logic myself so I can understand what's actually happening behind the scenes.
 
