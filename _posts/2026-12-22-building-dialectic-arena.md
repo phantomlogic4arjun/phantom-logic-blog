@@ -13,7 +13,7 @@ I've been experimenting with an interesting question: what happens when two diff
 
 This is a small application where two locally running models interact, exchange ideas, challenge each other's reasoning and explore a topic together.
 
-The goal isn't just to make two models debate. I want to understand how their interactions develop, whether they can meaningfully challenge each other, reconsider their positions and take conversations in unexpected directions.
+The goal isn't just to make two models debate. I want to see how their interactions develop, whether they can meaningfully challenge each other, reconsider their positions and take conversations in unexpected directions.
 
 ### My tech stack
 
@@ -23,13 +23,19 @@ I'm using Ollama to run the models locally. At the moment, the two participants 
 
 These are both open-weight model families, but they come from different teams.
 
-**Qwen** is developed by Alibaba's Qwen team. The Qwen family includes models of different sizes, from relatively small models to much larger ones. Qwen 3 is particularly interesting because it focuses on reasoning, instruction following, coding and multilingual capabilities. The 8B version I'm using has approximately 8.2 billion parameters. It also supports both thinking and non-thinking modes, although my current application configuration uses non-thinking mode for the conversations.
+**Qwen** is developed by Alibaba's Qwen team. The Qwen family includes models of different sizes, from relatively small models to much larger ones. Qwen 3 is particularly interesting because it focuses on reasoning, instruction following, coding and multilingual capabilities. 
 
-**Gemma** comes from Google DeepMind. The Gemma family is built using research and technology related to Google's Gemini models, with an emphasis on making capable models available in smaller, more accessible sizes. Gemma 3 comes in several sizes, including 4B, 12B and 27B. I'm using the 4B version, which is small enough to be practical for local experimentation while still offering useful language and reasoning capabilities.
+The 8B version I'm using has approximately 8.2 billion parameters. It also supports both thinking and non-thinking modes, although my current application configuration uses non-thinking mode for the conversations.
 
-I chose these two partly because they come from different model families and have different characteristics. I don't expect them to automatically behave like two people with fundamentally different opinions. But I do want to see whether differences in their training, model architecture and responses can make their interactions more interesting.
+**Gemma** comes from Google DeepMind. The Gemma family is built using research and technology related to Google's Gemini models, with an emphasis on making capable models available in smaller, more accessible sizes. Gemma 3 comes in several sizes, including 4B, 12B and 27B. 
 
-I've assigned them different personalities and instructions as well. Qwen is currently configured as *The Analyst*, while Gemma plays *The Challenger*. These are roles I've defined in the application, not predefined characteristics of the models themselves.
+I'm using the 4B version, which is small enough for local experimentation while still offering useful language and reasoning capabilities.
+
+I chose these two partly because they come from different model families and have different characteristics. I don't expect them to automatically behave like two people with fundamentally different opinions. 
+
+But I want to see whether differences in their training, model architecture and responses can make their interactions more interesting.
+
+I've assigned them different personalities and instructions as well. Qwen is currently configured as *The Analyst*, while Gemma plays *The Challenger*. These are roles I've defined in the application, not characteristics of the models themselves.
 
 One advantage of this setup is that both models run locally through Ollama. I can experiment with their interaction without sending every conversation to an external language-model API.
 
@@ -39,7 +45,7 @@ I've deliberately kept the application relatively simple. I don't want to introd
 
 I currently have two interaction modes.
 
-The first is **Adversarial Debate**. This is a more structured interaction where one participant presents an argument and the other challenges it. They are expected to examine assumptions, identify weaknesses, defend their positions and acknowledge valid counterarguments.
+The first is **Adversarial Debate**. This is a more straight forward interaction where one participant presents an argument and the other challenges it. They are expected to examine assumptions, identify weaknesses, defend their positions and acknowledge valid counter arguments.
 
 The second is **Emergent Interaction**. This is where I wanted to experiment a little more.
 
@@ -47,7 +53,7 @@ I don't necessarily want every conversation to become a debate. Sometimes partic
 
 So, in this mode, I don't explicitly instruct them to disagree, persuade each other or reach a conclusion. They are given the conversation history and some general guidance, but the direction of the discussion is left open.
 
-At the moment, the coordinator still determines whose turn it is. Eventually, I'd like to experiment with giving participants more control over how the interaction progresses.
+At the moment, a deterministic code handles turn-taking between the participants. Eventually, I'd like to experiment with giving participants more control over how the interaction progresses.
 
 ### What I've learned so far
 
