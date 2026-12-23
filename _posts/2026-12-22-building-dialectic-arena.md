@@ -1,115 +1,81 @@
 ---
 layout: post
-title: "Building Dialectic Arena: What Happens When AI Minds Challenge Each Other?"
+title: "Dialectic Arena: Experimenting with Multi-Agent Interaction"
+nav_title: Dialectic Arena
 date: 2026-12-22
-categories: [Experiments, Multi-Agent Systems]
+repo_url: https://github.com/phantomlogic4arjun/DialecticArena
+categories:
+  - AI
+  - Multi-Agent Systems
 ---
 
-# Building Dialectic Arena
+I've been experimenting with an interesting question: what happens when two different AI models are allowed to have a conversation with each other rather than simply responding to a human prompt?
 
-I've been experimenting with an interesting question:
+This is a small application where two locally running models interact, exchange ideas, challenge each other's reasoning and explore a topic together.
 
-**What happens when two different AI models are allowed to have a conversation with each other rather than simply responding to a human prompt?**
+The goal isn't just to make two models debate. I want to understand how their interactions develop, whether they can meaningfully challenge each other, reconsider their positions and take conversations in unexpected directions.
 
-Not another chatbot. Not a workflow where one model calls another to complete a predefined task.
+### My tech stack
 
-I wanted to build a small environment where two independent models could exchange ideas, challenge each other's reasoning, change their positions, and potentially take a conversation somewhere neither was explicitly instructed to go.
+The backend is C# with ASP.NET Core. The frontend is plain HTML, CSS and JavaScript.
 
-That experiment became **Dialectic Arena**.
+I'm using Ollama to run the models locally. At the moment, the two participants are Qwen 3 8B and Gemma 3 4B. I've given them different personalities and instructions so they approach conversations from somewhat different perspectives.
 
-## Starting with local models
+I've deliberately kept the application relatively simple. I don't want to introduce a large agent framework just yet. I'd rather build the interaction and coordination logic myself so I can understand what's actually happening behind the scenes.
 
-I decided to keep the first version entirely local.
+### Two ways of interacting
 
-The application currently uses Ollama with two models:
+I currently have two interaction modes.
 
-- Qwen 3 8B — The Analyst
-- Gemma 3 4B — The Challenger
+The first is **Adversarial Debate**. This is a more structured interaction where one participant presents an argument and the other challenges it. They are expected to examine assumptions, identify weaknesses, defend their positions and acknowledge valid counterarguments.
 
-They have different system instructions and personalities. The idea is to give each participant a distinct starting perspective without scripting what it must conclude.
+The second is **Emergent Interaction**. This is where I wanted to experiment a little more.
 
-The application itself is built with C# and ASP.NET Core, with a lightweight HTML, CSS, and JavaScript frontend.
+I don't necessarily want every conversation to become a debate. Sometimes participants might agree, collaborate, reconsider an earlier position or take the discussion somewhere completely different.
 
-I deliberately kept the architecture small. I wanted to spend more time experimenting with the interactions than building infrastructure around them.
+So, in this mode, I don't explicitly instruct them to disagree, persuade each other or reach a conclusion. They are given the conversation history and some general guidance, but the direction of the discussion is left open.
 
-## Two ways of interacting
+At the moment, the coordinator still determines whose turn it is. Eventually, I'd like to experiment with giving participants more control over how the interaction progresses.
 
-One of the first design decisions was to support two different interaction styles.
+### What I've learned so far
 
-### 1. Adversarial Debate
+The initial experiments have been interesting, but they've also exposed some limitations.
 
-This is the more structured approach.
+One thing I noticed is that conversations can become repetitive. The participants sometimes keep circling around the same ideas, rephrasing arguments without really moving the discussion forward.
 
-One participant makes an argument, and the other responds by examining its assumptions, challenging weaknesses, and defending an alternative position.
+I've tried improving the system instructions to encourage them to introduce different perspectives, examine actual arguments rather than paraphrasing them, use concrete examples and reconsider their assumptions.
 
-The goal isn't necessarily to win. It's to expose weaknesses in reasoning and make both sides engage more rigorously.
+That helped to some extent.
 
-### 2. Emergent Interaction
+But another problem became quite obvious: **the models sometimes make factual claims without having evidence to support them.**
 
-This is where things get more interesting.
+For example, during a conversation about Kerala governance, one participant made claims about policy outcomes without identifying the actual policies or providing supporting information.
 
-I didn't want every conversation to become a debate. Sometimes the most interesting exchange might involve agreement, collaboration, a change of perspective, or an unexpected direction.
+I don't think simply telling a model to be more rigorous is enough. It needs access to relevant information if we expect it to make evidence-backed arguments.
 
-So I introduced an open-ended mode where the participants aren't required to disagree, persuade, or reach a conclusion.
+### Bringing external research into the conversation
 
-I wanted to see whether a more natural interaction could emerge without prescribing its destination.
+This is what I want to work on next.
 
-## An early lesson: better prompts don't automatically produce better conversations
+I'm planning to integrate Tavily as an external search provider. Before a conversation begins, the application will retrieve relevant information and provide both participants with access to the same sources.
 
-The first experiments were revealing, but not always in the way I expected.
+I still want the actual reasoning to happen locally through Ollama. The external service will initially be responsible for finding information, not generating the participants' arguments.
 
-I tried conversations about political leadership and governance. Initially, the participants would engage with each other's arguments, but after a few exchanges, they often began circling around the same ideas.
+Later, I'd like to experiment with something more interesting: allowing participants to identify gaps in the discussion and request additional research while the conversation is happening.
 
-They would rephrase concepts, reinforce similar observations, and occasionally make factual claims without providing concrete evidence.
+I haven't implemented this yet, but I think it could make a meaningful difference to the quality of the interactions.
 
-Improving the system instructions helped.
+### What's next?
 
-I added guidance encouraging participants to:
+I want to focus on evidence-backed conversations, source attribution, better interaction patterns and evaluating whether the participants are actually responding to each other's reasoning.
 
-- Respond to the actual reasoning rather than simply paraphrasing.
-- Introduce genuinely different perspectives.
-- Avoid repeating previously explored arguments.
-- Use concrete examples where relevant.
-- Reconsider earlier assumptions.
-- Distinguish facts from interpretations and speculation.
+I'd also like to experiment with more adaptive turn-taking rather than having the coordinator always alternate between participants.
 
-There was some improvement, but the underlying problem remained.
+I'm particularly interested in comparing structured debate with open-ended interaction and understanding when each approach produces more useful discussions.
 
-**A model can be instructed to reason rigorously, but instructions alone don't give it access to the evidence needed to support its reasoning.**
+As with my other projects, I'm building most of the orchestration and coordination logic myself. I want to understand how these systems work rather than simply plug in a framework and hide the interesting parts.
 
-That realization is shaping the next stage of this project.
-
-## The next step: bringing evidence into the conversation
-
-I'm now working toward external research integration.
-
-The idea is straightforward: before a conversation begins, the application retrieves relevant information from the web and gives both participants access to the same collection of sources.
-
-I'm planning to use Tavily for the initial implementation.
-
-Importantly, I don't want to move the reasoning to an external model. The language models will continue running locally through Ollama. External services will initially be used for information retrieval, not for deciding what the participants should think.
-
-This also creates an interesting possibility for later experiments: participants could identify gaps in the discussion and request additional research while the conversation is happening.
-
-I haven't implemented that capability yet, but it is a direction worth exploring.
-
-## Why I'm building this
-
-I'm interested in more than just getting multiple models to produce text.
-
-I want to understand how interaction changes model behavior.
-
-Do different reasoning styles actually challenge one another? Can one participant recognize a weakness in its own position? Does disagreement lead to better exploration, or does it simply produce longer arguments? Can collaboration emerge without explicitly instructing the participants to collaborate?
-
-These are questions I want to investigate experimentally rather than assume the answers.
-
-Dialectic Arena is an attempt to build a small environment where I can observe, test, and improve these interactions.
-
-The current version is only the beginning.
+For now, this is a learning experiment. I don't have any grand conclusions about multi-agent systems yet. I just want to build something, observe what happens, identify what doesn't work and keep improving it.
 
 **Humans Guide. Agents Execute.**
-
----
-
-**Project:** [Dialectic Arena on GitHub](https://github.com/phantomlogic4arjun/DialecticArena)
 
