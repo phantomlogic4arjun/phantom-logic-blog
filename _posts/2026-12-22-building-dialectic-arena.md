@@ -19,27 +19,41 @@ The goal isn't just to make two models debate. I want to see how their interacti
 
 The backend is C# with ASP.NET Core. The frontend is plain HTML, CSS and JavaScript.
 
-I'm using Ollama to run the models locally. At the moment, the two participants are Qwen 3 8B and Gemma 3 4B.
+I've kept the application relatively lightweight. For model execution, I've added support for two providers: **Ollama** for running models locally and **OpenRouter** for accessing cloud-hosted models.
 
-These are both open-weight model families, but they come from different teams.
+At the moment, I've shortlisted two models from each provider.
 
-**Qwen** is developed by Alibaba's Qwen team. The Qwen family includes models of different sizes, from relatively small models to much larger ones. Qwen 3 is particularly interesting because it focuses on reasoning, instruction following, coding and multilingual capabilities. 
+**Local models (Ollama)**
 
-The 8B version I'm using has approximately 8.2 billion parameters. It also supports both thinking and non-thinking modes, although my current application configuration uses non-thinking mode for the conversations.
+- Qwen 3 8B
+- Gemma 3 4B
 
-**Gemma** comes from Google DeepMind. The Gemma family is built using research and technology related to Google's Gemini models, with an emphasis on making capable models available in smaller, more accessible sizes. Gemma 3 comes in several sizes, including 4B, 12B and 27B. 
+**Cloud models (OpenRouter)**
 
-I'm using the 4B version, which is small enough for local experimentation while still offering useful language and reasoning capabilities.
+- GPT-OSS 120B
+- DeepSeek Flash
 
-I chose these two partly because they come from different model families and have different characteristics. I don't expect them to automatically behave like two people with fundamentally different opinions. 
+I initially started with Qwen and Gemma because they come from different model families and are small enough to experiment with locally.
 
-But I want to see whether differences in their training, model architecture and responses can make their interactions more interesting.
+**Qwen** is developed by Alibaba's Qwen team. The Qwen family includes models of different sizes, with Qwen 3 focusing on reasoning, instruction following, coding and multilingual capabilities.
 
-I've assigned them different personalities and instructions as well. Qwen is currently configured as *The Analyst*, while Gemma plays *The Challenger*. These are roles I've defined in the application, not characteristics of the models themselves.
+The 8B version I'm using has approximately 8.2 billion parameters. It supports both thinking and non-thinking modes, although my current application configuration uses non-thinking mode for conversations.
 
-One advantage of this setup is that both models run locally through Ollama. I can experiment with their interaction without sending every conversation to an external language-model API.
+**Gemma** comes from Google DeepMind. The Gemma family builds on research and technology related to Google's Gemini models, making capable models available in smaller, more accessible sizes.
 
-I've deliberately kept the application relatively simple. I don't want to introduce a large agent framework just yet. I'd rather build the interaction and coordination logic myself so I can understand what's actually happening behind the scenes.
+I'm using Gemma 3 4B, which is small enough for local experimentation while still offering useful language and reasoning capabilities.
+
+I later added OpenRouter because I wanted to experiment with larger models without having to run everything on my own machine.
+
+The two cloud models I've selected are **GPT-OSS 120B** and **DeepSeek Flash**. 
+
+Now there is an option to independently select a provider and model. For example, I can have Qwen running locally interact with a cloud-hosted DeepSeek model, or have two cloud models interact with each other.
+
+I've also assigned the participants different personalities and instructions. One is configured as *The Analyst*, while the other plays *The Challenger*. These are roles I've defined in the application, not characteristics of the models themselves.
+
+Under the hood, I've kept the provider communication separate from the interaction logic. Both Ollama and OpenRouter implement the same model-client interface, so the coordinator doesn't need to know which provider is being used.
+
+I've deliberately avoided introducing a large agent framework. I'd rather build the interaction and coordination logic myself so I can understand what's actually happening behind the scenes.
 
 ### Two ways of interacting
 
