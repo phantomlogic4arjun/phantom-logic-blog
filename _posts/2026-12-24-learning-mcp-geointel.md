@@ -7,8 +7,6 @@ repo_url: "https://github.com/phantomlogic4arjun/GeoIntel"
 categories: [MCP, Software Development]
 ---
 
-# Learning MCP by Building GeoIntel
-
 I've been spending time exploring Model Context Protocol (MCP), particularly how MCP servers are built and how applications can connect to them.
 
 I wanted to implement an MCP by myself. That became the motivation behind **GeoIntel**.
