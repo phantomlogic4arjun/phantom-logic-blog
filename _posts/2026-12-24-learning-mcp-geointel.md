@@ -15,7 +15,7 @@ The idea is straightforward: build independent MCP servers, expose useful capabi
 
 Geospatial intelligence is the domain I'm using to experiment with these concepts. But the real focus of this project is understanding MCP.
 
-## Why MCP matters in agentic engineering
+### Why MCP matters in agentic engineering
 
 One thing that becomes clear when building agentic applications is that reasoning is only part of the problem.
 
@@ -31,7 +31,7 @@ MCP provides a standardized way for applications to connect to external capabili
 
 In an agentic system, this creates a useful separation of responsibilities:
 
-- **The AI model handles reasoning.** It interprets requests, plans tasks, and determines which capabilities are relevant.
+- **Models do the reasoning.** It interprets requests, plans tasks, and determines which capabilities are relevant.
 - **The MCP client handles communication.** It connects the application to MCP servers and makes their capabilities available.
 - **MCP servers expose capabilities.** They provide standardized interfaces to tools, data sources, and external services.
 - **The underlying services perform the work.** They retrieve data, execute operations, and return results.
@@ -42,7 +42,7 @@ Instead of building every integration directly into every agent, capabilities ca
 
 That is the architectural idea I wanted to explore with GeoIntel.
 
-## Building independent MCP servers
+### Building independent MCP servers
 
 I started by separating the external capabilities into individual MCP servers.
 
@@ -63,7 +63,7 @@ The seismic server does not need to know anything about the NASA server. The NAS
 
 This is one of the things I wanted to understand through implementation: an MCP server is not simply a collection of Python functions. It provides a standardized interface through which another application can discover and invoke those functions.
 
-## Why a gateway?
+### Why a gateway?
 
 Once multiple MCP servers are available, another question comes up: how should an application communicate with all of them?
 
@@ -85,7 +85,7 @@ The gateway also gives the application one place to handle execution concerns ra
 
 As more MCP servers are added, the application can use the same gateway rather than introducing another custom integration for every service.
 
-## Registry and capability discovery
+### Registry and capability discovery
 
 Having multiple servers is useful, but an application also needs to know what capabilities are available.
 
@@ -109,7 +109,7 @@ AI-assisted selection is an additional layer on top of MCP. The protocol provide
 
 Keeping these responsibilities separate makes the architecture easier to understand and evolve.
 
-## The technology behind it
+### The Stack
 
 The implementation uses Python and the MCP SDK for server development and communication. SQLite stores the capability registry, while Ollama with Qwen3 is used for experimenting with AI-assisted capability discovery and selection.
 
@@ -117,7 +117,7 @@ The project also uses FastAPI-related Python tooling and Streamlit for the appli
 
 These technologies support the experiment, but the main learning objective remains MCP server development, client communication, capability discovery, and execution.
 
-## What's next?
+### What's next?
 
 GeoIntel is still evolving. There are plenty of things to improve, particularly around capability discovery, execution reliability, and connecting additional MCP servers.
 
