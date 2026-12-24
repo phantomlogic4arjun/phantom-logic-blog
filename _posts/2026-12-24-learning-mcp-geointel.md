@@ -7,17 +7,19 @@ repo_url: "https://github.com/phantomlogic4arjun/GeoIntel"
 categories: [MCP, Software Development]
 ---
 
-I've been spending time exploring Model Context Protocol (MCP), particularly how MCP servers are built and how applications can connect to them.
+Real-world agentic systems often need to do more than just reason. They need to discover tools, interact with external services, and take actions to accomplish complex tasks.
 
-I wanted to implement an MCP by myself. That became the motivation behind **GeoIntel**.
+But how can these systems connect to different capabilities without requiring a custom integration for every tool or service?
 
-The idea is straightforward: build independent MCP servers, expose useful capabilities through them, and create an application that can discover and execute those capabilities through a common gateway.
+That's where Model Context Protocol (MCP) comes in, and it's what inspired me to build **GeoIntel**.
 
-Geospatial intelligence is the domain I'm using to experiment with these concepts. But the real focus of this project is understanding MCP.
+The goal is to build independent MCP servers that expose specific capabilities, then develop an application that can discover and invoke those capabilities through a common gateway.
+
+Geospatial intelligence is the domain I'm using to experiment with these concepts. But the real focus is to understand MCP from the ground up.
 
 ### Why MCP matters in agentic engineering
 
-One thing that becomes clear when building agentic applications is that reasoning is only part of the problem.
+One thing that becomes clear when building agentic applications is that reasoning is only part of the game.
 
 An AI model can interpret a request, break it into smaller tasks, decide what information it needs, and determine which actions might help. But the model cannot independently access every database, API, application, or external service.
 
