@@ -65,7 +65,7 @@ For example, the seismic server provides tools for retrieving recent earthquakes
 
 The important design decision here is separation.
 
-The seismic server does not need to know anything about the NASA server or vice versa. Each can be developed, tested, and maintained independently.
+The seismic server does not need to know anything about the NASA server and vice versa. Each can be developed, tested, and maintained independently.
 
 This is one of the things I wanted to understand through implementation: an MCP server is not simply a collection of Python functions. It provides a standardized interface through which another application can discover and invoke those functions.
 
