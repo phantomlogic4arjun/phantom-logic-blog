@@ -11,7 +11,7 @@ categories: [MCP, Software Development]
 
 I've been spending time exploring Model Context Protocol (MCP), particularly how MCP servers are built and how applications can connect to them.
 
-Rather than just reading about the protocol, I wanted to understand it by implementing something myself. That became the motivation behind **GeoIntel**.
+I wanted to implement an MCP by myself. That became the motivation behind **GeoIntel**.
 
 The idea is straightforward: build independent MCP servers, expose useful capabilities through them, and create an application that can discover and execute those capabilities through a common gateway.
 
