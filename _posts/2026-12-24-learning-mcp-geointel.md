@@ -55,6 +55,10 @@ GeoIntel currently has two:
 - **Seismic MCP Server:** exposes earthquake-related functionality using USGS data.
 - **Natural Events MCP Server:** exposes natural event information using NASA's EONET service.
 
+Both MCP servers currently use STDIO transport, running as local subprocesses launched by the GeoIntel gateway. This is a local, session-based client-server setup rather than remotely hosted HTTP services. 
+
+The implementation uses the MCP client lifecycle for initialization, tool discovery, and invocation, making it a practical starting point before exploring remote deployments and stateless architectures.
+
 Each server has its own responsibility. It communicates with its underlying data source and exposes selected functionality as MCP tools.
 
 For example, the seismic server provides tools for retrieving recent earthquakes, searching earthquake records, and getting details about a specific event.
